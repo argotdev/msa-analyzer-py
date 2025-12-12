@@ -1,0 +1,29 @@
+[project]
+name = "msa-analyzer-mcp"
+version = "1.0.0"
+description = "MCP server for analyzing Master Service Agreements (MSAs) and vendor contracts locally"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["mcp", "legal", "msa", "contract-analysis", "vendor-contracts"]
+dependencies = [
+    "mcp>=1.0.0",
+    "pypdf>=4.0.0",
+]
+
+[project.scripts]
+msa-analyzer = "msa_analyzer:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/msa_analyzer"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
